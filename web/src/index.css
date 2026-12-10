@@ -119,6 +119,9 @@ textarea {
   min-height: 100dvh;
   display: grid;
   grid-template-rows: auto 1fr auto;
+  /* minmax(0, …): without it the column grows to the widest row's content, and on a phone the page gets wider
+     than the screen (Safari then shows it zoomed in). */
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .topbar {
@@ -158,6 +161,7 @@ textarea {
 
 .nav a {
   padding: 0.4rem 0.8rem;
+  white-space: nowrap;
   border-radius: var(--radius-control);
   text-decoration: none;
   color: var(--muted);
@@ -178,6 +182,34 @@ textarea {
   gap: 0.25rem;
   color: var(--muted);
   font-size: var(--step--1);
+}
+
+/* Phones: brand and account on the first row, the menu on its own full-width row. If it still doesn't fit, it
+   scrolls sideways inside itself instead of widening the page. */
+@media (max-width: 40rem) {
+  .topbar {
+    justify-content: space-between;
+  }
+
+  .nav {
+    order: 1;
+    flex: 1 0 100%;
+    margin-left: calc(-1 * var(--gutter));
+    margin-right: calc(-1 * var(--gutter));
+    padding: 0 calc(var(--gutter) - 0.6rem);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav a {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.9375rem;
+  }
+
+  /* The Profile page shows who is signed in; here it would push "Sign out" onto a row of its own. */
+  .account-name {
+    display: none;
+  }
 }
 
 .account-name {
