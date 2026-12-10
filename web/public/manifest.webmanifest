@@ -1,8 +1,11 @@
 {
+  "id": "/",
   "name": "Podcast Generator",
   "short_name": "Podcasts",
   "description": "German listening podcasts written for your level, with a read-along transcript.",
   "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
   "background_color": "#24231f",
   "theme_color": "#24231f",
   "icons": [
